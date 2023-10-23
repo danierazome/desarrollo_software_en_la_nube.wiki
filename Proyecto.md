@@ -21,3 +21,5 @@ El modelo general de funcionamiento de la aplicación se basa en crear una cuent
 
 # Plan de pruebas 
 [Documento - Plan de Pruebas de rendimiento.pdf](https://github.com/danierazome/desarrollo_software_en_la_nube/files/13065961/Documento.-.Plan.de.Pruebas.de.rendimiento.pdf)
+# Video sustentacion
+[Video de sustentacion](https://youtu.be/RePYjJApaEE)
