@@ -17,3 +17,7 @@ El modelo general de funcionamiento de la aplicación se basa en crear una cuent
 6. Obtener archivo original o convertido 
 
 7. Eliminar tarea y respectivos archivos asociados 
+
+
+# Plan de pruebas 
+[Documento - Plan de Pruebas de rendimiento.pdf](https://github.com/danierazome/desarrollo_software_en_la_nube/files/13065961/Documento.-.Plan.de.Pruebas.de.rendimiento.pdf)
