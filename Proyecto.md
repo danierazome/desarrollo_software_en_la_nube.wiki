@@ -23,3 +23,5 @@ El modelo general de funcionamiento de la aplicación se basa en crear una cuent
 [Documento - Plan de Pruebas de rendimiento.pdf](https://github.com/danierazome/desarrollo_software_en_la_nube/files/13065961/Documento.-.Plan.de.Pruebas.de.rendimiento.pdf)
 # Video sustentacion
 [Video de sustentacion](https://youtu.be/RePYjJApaEE)
+#POSTMAN COLECTION:
+[DEV-NUBE.postman_collection.json](https://github.com/danierazome/desarrollo_software_en_la_nube/files/13066231/DEV-NUBE.postman_collection.json)
