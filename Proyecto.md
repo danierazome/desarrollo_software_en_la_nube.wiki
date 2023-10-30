@@ -25,3 +25,5 @@ El modelo general de funcionamiento de la aplicación se basa en crear una cuent
 [Video de sustentacion](https://youtu.be/RePYjJApaEE)
 # Postman Collection:
 [DEV-NUBE.postman_collection.json](https://github.com/danierazome/desarrollo_software_en_la_nube/files/13066231/DEV-NUBE.postman_collection.json)
+# Video Sustentación semana 3
+https://uniandes-my.sharepoint.com/:v:/g/personal/s_sierrar2_uniandes_edu_co/ERkbH7AQgPdCrmb8FAXKLJgBDaUj3agQ5yZbsAzR7YXYjw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0RpcmVjdCJ9fQ&e=KdXMfw
