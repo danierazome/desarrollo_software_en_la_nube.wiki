@@ -12,6 +12,9 @@ Se realizaron 4 pruebas de carga:
 3. Se envian 25 peticiones por segundo en una ventana de tiempo de 10 segundos
 4. Se envian 100 peticiones por segundo en una ventana de tiempo de 10 segundos
 
+**Velocidad promedio de respuesta: 1 segundo**
+**Velocidad mas alta: 53 segundos**
+
 ### 1 peticion por segundo
 <br>
 
@@ -71,6 +74,8 @@ Se realizaron 3 pruebas de carga:
 
 ### 1 peticion por segundo
 
+**Velocidad promedio de respuesta: 6 segundos**
+**Velocidad mas alta: 21 segundos**
 <br>
 
 ![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/a477b65c-26b2-4f6e-a3e5-782c4b8119a7)
