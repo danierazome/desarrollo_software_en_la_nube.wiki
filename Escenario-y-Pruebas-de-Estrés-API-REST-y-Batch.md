@@ -14,7 +14,9 @@ Se realizaron 4 pruebas de carga:
 
 ### 1 peticion por segundo
 <br>
-![1_user_per_second](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124007154/e5a47370-bd93-4bd4-97d1-b126770b3ed6)
+
+
+
 
 
 <br>
