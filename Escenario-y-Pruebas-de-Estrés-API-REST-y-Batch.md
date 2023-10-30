@@ -57,3 +57,55 @@ Se realizaron 4 pruebas de carga:
 * Si se desea que el sistema responda con tiempos de latencia bajos para esta cantidad de usuarios en simultaneo; se debe escalar el servicio en GCP.
 
 <br>
+
+# Escenario 2 - Download video
+Al consumir el api de uploud video se estan utilizando los siguientes servicios
+1. Gateway
+2. Authorization-server
+3. manage-conversion
+
+Se realizaron 3 pruebas de carga:
+1. Se envia 1 peticion por segundo en una ventana de tiempo de 10 segundos
+3. Se envian 25 peticiones por segundo en una ventana de tiempo de 10 segundos
+4. Se envian 100 peticiones por segundo en una ventana de tiempo de 10 segundos
+
+### 1 peticion por segundo
+
+<br>
+
+![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/a477b65c-26b2-4f6e-a3e5-782c4b8119a7)
+
+* A diferencia que el caso pasado, para la descarga de los archivos la latencia promedio es de 6 segundos aproximadamente, lo que nos va dando indicios de que se puede esperar en las pruebas restantes.
+* El tiempo entre pruebas tambien es demasiado alto, debido a la latencia.
+* Con esta prueba concluimos que se debe incrementar los recursos del servicio en GCP.
+
+<br>
+
+### 25 peticiones por segundo
+
+<br>
+
+![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/764fcdca-a08d-42b7-abe6-bb1ec2912679)
+
+* Con 25 peticiones por segundo, el sistema deja de responder y procesar archivos para simplemente responder un error; se observa que la latencia promedio se incrementa hasta los 22 segundos.
+* El tiempo entre las pruebas realizadas se mantiene constante con el tiempo de latencia para la prueba.
+* Aun no se ha caido el servicio, sin embargo se reitera la urgencia de desplegar el servicio en una Vm de GCP con mejores recursos. 
+
+<br>
+
+### 100 peticiones por segundo
+<br>
+
+![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/b7fa5688-c088-4116-9603-4fb6fdce4404)
+
+* Se realiza la prueba de stress para validar en qué momento el servicio se cae y deja de responder, se observa que la latencia promedio se mantuvo en 21 segundos aproximadamente al igual que el tiempo entre pruebas, sin embargo se observa que en la prueba 871 el sistema dejó de responder esto manifiesta una evidente caida de los servicios.
+
+# Conclusión Escenario 1 Vs Escenario 2:
+
+* **Diferencia en el Procesamiento:** En el primer escenario, la API está involucrada en la carga y procesamiento de videos, lo que generalmente implica una operación que puede llevar tiempo. Sin embargo, una vez que se inicia este proceso, los datos se pueden procesar y almacenar localmente o en la nube. En el segundo escenario, la latencia se produce al descargar archivos ya procesados, lo que generalmente involucra operaciones de lectura desde el almacenamiento, que pueden ser más intensivas en I/O.
+
+* **Carga en el Sistema de Almacenamiento:** Descargar archivos procesados implica un acceso al sistema de almacenamiento (por ejemplo, un sistema de archivos o un servicio de almacenamiento en la nube). Si hay una gran cantidad de solicitudes de descarga concurrentes, el sistema de almacenamiento podría estar bajo una carga significativa, lo que podría resultar en latencias y caídas más constantes.
+
+* **Capacidad de Almacenamiento y Entrega:** En el segundo escenario, la disponibilidad y el rendimiento del almacenamiento y la entrega de archivos pueden ser factores críticos. Si el sistema de almacenamiento subyacente o la red de entrega no están dimensionados adecuadamente, puede haber latencias y caídas más consistentes al descargar archivos, especialmente si hay una alta demanda o congestión en estos componentes.
+
+<br>
