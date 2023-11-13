@@ -62,23 +62,24 @@ Al consumir el api de uploud video se estan utilizando los siguientes servicios
 3. manage-conversion
 
 Se realizaron 3 pruebas de carga:
-1. Se envia 1 peticion por segundo en una ventana de tiempo de 10 segundos
+1. Se envia 10 peticion por segundo en una ventana de tiempo de 10 segundos
 3. Se envian 25 peticiones por segundo en una ventana de tiempo de 10 segundos
 4. Se envian 100 peticiones por segundo en una ventana de tiempo de 10 segundos
 
 **Velocidad promedio de respuesta: 6 segundos** <br>
 **Velocidad mas alta: 21 segundos**
 
-### 1 peticion por segundo
+### 10 peticiones por segundo
 
 
 <br>
 
-![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/a477b65c-26b2-4f6e-a3e5-782c4b8119a7)
+![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/77f95238-b525-4037-b708-e24ef6c21f5a)
 
-* A diferencia que el caso pasado, para la descarga de los archivos la latencia promedio es de 6 segundos aproximadamente, lo que nos va dando indicios de que se puede esperar en las pruebas restantes.
-* El tiempo entre pruebas tambien es demasiado alto, debido a la latencia.
-* Con esta prueba concluimos que se debe incrementar los recursos del servicio en GCP.
+
+* A diferencia que el caso pasado, para la descarga de los archivos la latencia promedio es de 124 ms aproximadamente, lo que nos va dando indicios de que se puede esperar en las pruebas restantes.
+* El tiempo entre pruebas tambien es bastante bajo, debido a la latencia.
+* Con esta prueba vemos reflejados que las modificaciones que se realizaron al serivicio surtieron efecto ya que se disminuyó drásticamente los tiempos entre pruebas y de latencia.
 
 <br>
 
@@ -86,27 +87,27 @@ Se realizaron 3 pruebas de carga:
 
 <br>
 
-![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/764fcdca-a08d-42b7-abe6-bb1ec2912679)
+![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/30fc7f03-a79c-4bc6-a57a-1ddb86af4ee2)
 
-* Con 25 peticiones por segundo, el sistema deja de responder y procesar archivos para simplemente responder un error; se observa que la latencia promedio se incrementa hasta los 22 segundos.
-* El tiempo entre las pruebas realizadas se mantiene constante con el tiempo de latencia para la prueba.
-* Aun no se ha caido el servicio, sin embargo se reitera la urgencia de desplegar el servicio en una Vm de GCP con mejores recursos. 
+
+* Con 25 peticiones por segundo, el sistema responde adecuadamente y se incrementan de 2 a 3 las instancias del app pero manteniendo el tiempo entre pruebas y la latencia.
+* La latencia y el tiempo entre pruebas se mantiene en 124ms aproximadamente.
 
 <br>
 
 ### 100 peticiones por segundo
 <br>
 
-![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/b7fa5688-c088-4116-9603-4fb6fdce4404)
+![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/0bdf65d7-9453-4827-b966-0cf93c599cc1)
 
-* Se realiza la prueba de stress para validar en qué momento el servicio se cae y deja de responder, se observa que la latencia promedio se mantuvo en 21 segundos aproximadamente al igual que el tiempo entre pruebas, sin embargo se observa que en la prueba 871 el sistema dejó de responder esto manifiesta una evidente caida de los servicios.
+* Ultima prueba realizada con exito al servicio, se ven desplegadas las 4 instancias del app lo que nos indica que la estrategia de escalabilidad nos está funcionando exitosamente e inclusive el tiempo entre pruebas y la latencia se redujeron a 122 ms.
 
 # Conclusión Escenario 1 Vs Escenario 2:
 
-* **Diferencia en el Procesamiento:** En el primer escenario, la API está involucrada en la carga y procesamiento de videos, lo que generalmente implica una operación que puede llevar tiempo. Sin embargo, una vez que se inicia este proceso, los datos se pueden procesar y almacenar localmente o en la nube. En el segundo escenario, la latencia se produce al descargar archivos ya procesados, lo que generalmente involucra operaciones de lectura desde el almacenamiento, que pueden ser más intensivas en I/O.
+* **Diferencia en el Procesamiento:** En el primer escenario, la API está involucrada en la carga y procesamiento de videos, lo que generalmente implica una operación que puede llevar tiempo. Sin embargo, una vez que se inicia este proceso, los datos se pueden procesar y almacenar remotamente en un bucket lo que incrementa el tiempo de latencia. En el segundo escenario, al no producirce una descarga automática como tal del video sino una url para que el usuario pueda ingresar y descargar el video; reduce significativamente los tiempos entre pruebas y la latencia.
 
-* **Carga en el Sistema de Almacenamiento:** Descargar archivos procesados implica un acceso al sistema de almacenamiento (por ejemplo, un sistema de archivos o un servicio de almacenamiento en la nube). Si hay una gran cantidad de solicitudes de descarga concurrentes, el sistema de almacenamiento podría estar bajo una carga significativa, lo que podría resultar en latencias y caídas más constantes.
+* **Carga en el Sistema de Almacenamiento:** La carga de archivos procesados implica acceder al sistema de almacenamiento, en este caso, un bucket en un servicio de almacenamiento en la nube. Durante el proceso de carga, se espera que el sistema de almacenamiento responda con la URL pública para acceder al video. Sin embargo, si hay una gran cantidad de solicitudes de subida concurrentes, el sistema de almacenamiento puede experimentar una carga significativa, lo que potencialmente resultaría en latencias y caídas más frecuentes. La introducción de latencia en el primer escenario se relaciona con la espera para obtener la respuesta con la URL pública del video desde el bucket, lo cual puede afectar la capacidad de respuesta del sistema en situaciones de carga elevada.
 
-* **Capacidad de Almacenamiento y Entrega:** En el segundo escenario, la disponibilidad y el rendimiento del almacenamiento y la entrega de archivos pueden ser factores críticos. Si el sistema de almacenamiento subyacente o la red de entrega no están dimensionados adecuadamente, puede haber latencias y caídas más consistentes al descargar archivos, especialmente si hay una alta demanda o congestión en estos componentes.
+* **Capacidad de Almacenamiento y Entrega:** En el segundo escenario, la disponibilidad y el rendimiento del almacenamiento y la entrega de archivos a través de una URL proporcionada pueden ser factores críticos. Si el sistema de almacenamiento subyacente o la red de entrega no están dimensionados adecuadamente, podría surgir latencia y caídas más consistentes al acceder a la URL para descargar los archivos, especialmente en situaciones de alta demanda o congestión en estos componentes. Sin embargo, cabe destacar que en este escenario, ya no se realiza la descarga directa del archivo, sino que se proporciona una URL al usuario autenticado. Este enfoque minimiza significativamente la latencia y los tiempos entre pruebas, ya que el usuario puede acceder y descargar el video en el formato deseado de manera más eficiente mediante la URL proporcionada.
 
 <br>
