@@ -4,12 +4,11 @@
 # Modelo de clasese
 ![class-diagram](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124007154/f46fa081-ff6e-4f10-8394-4bb3aa605d17)
 
-# Modelo de componen
-![Desarrollo_en_la_nube-CONVERT-COM-SEC (2)](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124007154/b9c2c537-dc73-43f4-a9a3-13af40ac640b)
-tes
-
+# Modelo de componentes
+![Desarrollo_en_la_nube-CONVERT-COM-SEC (3)](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124007154/4ff08a90-a461-4fe1-bd7e-2533df0ccc12)
 
 # Modelo de despliegue
-![Desarrollo_en_la_nube-CONVERT-DES](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124007154/528ff1f7-f0d5-4b29-9931-c6848594175d)
+
+![Desarrollo_en_la_nube-CONVERT-DES (2)](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124007154/f5da8cec-f313-4e38-a336-eebcab16f8fa)
 
 
