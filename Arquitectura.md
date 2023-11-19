@@ -9,6 +9,5 @@
 
 # Modelo de despliegue
 
-![Desarrollo_en_la_nube-CONVERT-DES (2)](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124007154/f5da8cec-f313-4e38-a336-eebcab16f8fa)
-
+![Desarrollo_en_la_nube-CONVERT-DES (3)](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124007154/c04e8654-4974-47c2-a6e7-89a4b830d80b)
 
