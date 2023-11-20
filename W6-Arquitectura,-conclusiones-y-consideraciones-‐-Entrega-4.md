@@ -46,8 +46,3 @@ La adopción de este enfoque implica la necesidad de esperar la respuesta del bu
 Este incremento en la latencia puede tener ramificaciones importantes en la experiencia del usuario y en la percepción general del rendimiento de la aplicación. Es fundamental reconocer que, si bien la escalabilidad ha mejorado la capacidad general del sistema para manejar cargas de trabajo variables y distribuir eficientemente las tareas entre instancias adicionales, la operación de obtención de URLs públicas se ha convertido en un cuello de botella potencial.
 
 En resumen, la combinación estratégica de aumentar el número de instancias y la integración del servicio Pub/Sub de GCP ha colocado a nuestro sistema en una posición más robusta y adaptable. Estas mejoras no solo han elevado el rendimiento y la confiabilidad de nuestra aplicación, sino que también han establecido una base sólida para abordar desafíos futuros y adaptarse dinámicamente a las necesidades cambiantes del servicio.
-
-
-
-
-
