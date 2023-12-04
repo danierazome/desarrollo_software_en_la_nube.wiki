@@ -73,4 +73,4 @@ La inclusión del servicio Pub/Sub de GCP fue una elección estratégica que agr
 En resumen, hemos evolucionado desde un despliegue local hasta una arquitectura cloud avanzada, aprovechando las capacidades de GCP para optimizar la escalabilidad, disponibilidad y eficiencia del aplicativo. Las pruebas de estrés han sido un componente esencial para esta evolución, permitiéndonos afinar y perfeccionar nuestra arquitectura. Con Cloud Run, balanceadores de carga y servicios Pub/Sub, hemos construido una infraestructura sólida y adaptable, garantizando un rendimiento excepcional incluso en situaciones de alta demanda. Este viaje ha sido un testimonio de la importancia de la agilidad y la iteración continua en la implementación de servicios en la nube.
 
 ### Video Explicación:
-[Video Entrega 5](https://drive.google.com/file/d/1x73cxXbs3XlbofeR0BgPKU3bgzppn6BB/view?usp=sharing)
+[Video Entrega 5](https://drive.google.com/file/d/1X-y5wF5WeNnBYslJ1o1GcMzdO7qjLIGN/view?usp=sharing)
