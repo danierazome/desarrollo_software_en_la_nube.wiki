@@ -1,10 +1,10 @@
 # Escenario 1 - Upload video, publicar evento en broker y convertir video
 Al consumir el api de upload video se estan utilizando los siguientes servicios
-1. Gateway
-2. Authorization-server
-3. manage-conversion
-4. broker
-5. convert-video
+1. Cloud Run
+2. Bucket
+3. Cloud-SQL
+4. Cointainer Registry
+5. VPC
 
 Recientemente, se ha implementado un aumento significativo en el número de instancias del servicio de conversión de video en el servidor, pasando de 4 a 6. Esta decisión estratégica se basa en la necesidad apremiante de optimizar la capacidad de procesamiento y la eficiencia del servicio. En este contexto, **se ha integrado el servicio de Cloud Run de Google Cloud Platform (GCP) para permitir una escalabilidad más dinámica y eficiente.**
 
