@@ -58,6 +58,7 @@ _**Imagen 16 Container CPU utilisation US Central**_<br>
 _**Imagen 17 Container Instance Count US East**_<hr>
 ![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/11a258af-c730-4ec4-959c-b448cb657535)
 _**Imagen 18 Container Instance Count US Central**_<hr>
+
 * El servicio Convert-Video ha experimentado una notable mejora, respaldada por los resultados evidenciados en las pruebas de estrés. La reducción exponencial de los tiempos de latencia, claramente observada durante estas pruebas, señala un avance significativo en la eficiencia y capacidad de respuesta del servicio. Estos resultados indican que las optimizaciones implementadas, ya sea a nivel de infraestructura, gestión de carga o configuración específica de servicios, han contribuido positivamente a la calidad y rendimiento del servicio Convert-Video. Esta mejora no solo se traduce en tiempos de procesamiento más rápidos, sino también en una experiencia más fluida y consistente para los usuarios finales, fortaleciendo así la posición del servicio en términos de confiabilidad y eficacia.
 
 ## Comentarios Finales y Conclusiones:
