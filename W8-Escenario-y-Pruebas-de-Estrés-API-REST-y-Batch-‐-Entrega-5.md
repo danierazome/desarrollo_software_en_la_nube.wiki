@@ -31,7 +31,7 @@ Se realizaron 3 pruebas de carga:
 * En comparación con la iteración pasada, la escalabilidad con el servicio surte efecto ya que se reducen los tiempos entre pruebas, y tiempos de conexión en las pruebas.
 * La respuesta del servidor sigue siendo adecuada, con el "sample time" sugire un rango de tiempo muy consistente en las respuestas.
 * El tiempo entre pruebas se mantiene constante, indicando una consistencia en el rendimiento del servidor.
-* **La latencia, en contraste con la iteración pasada se redujo DRASTICAMENTE pasando de 73.5ms en las pruebas anteriores a 1.4ms en promedio para estas pruebas.**
+* **La latencia, en contraste con la iteración pasada se redujo DRASTICAMENTE pasando de 7300ms en las pruebas anteriores a 1400ms en promedio para estas pruebas.**
 <br>
 
 <br>
@@ -44,7 +44,7 @@ Se realizaron 3 pruebas de carga:
 
 
 
-* En el actual escenario de pruebas, se destaca una mejora exponencial en los tiempos de respuesta del servicio, a diferencia de los escenarios anteriores. Tanto la latencia promedio como los intervalos entre pruebas muestran una notable consistencia, reflejando valores cercanos al primer escenario de prueba de esta semana, con una media de 4.2 ms. Este resultado apunta hacia una conclusión sumamente positiva en relación con nuestra estrategia de pruebas final para el ciclo de trabajo. Vale la pena señalar que, en comparación con la iteración previa, el servicio ha demostrado ser considerablemente más confiable y resistente, habiendo reducido la latencia promedio de 172.7 ms a 4.2 ms.
+* En el actual escenario de pruebas, se destaca una mejora exponencial en los tiempos de respuesta del servicio, a diferencia de los escenarios anteriores. Tanto la latencia promedio como los intervalos entre pruebas muestran una notable consistencia, reflejando valores cercanos al primer escenario de prueba de esta semana, con una media de 4.2 ms. Este resultado apunta hacia una conclusión sumamente positiva en relación con nuestra estrategia de pruebas final para el ciclo de trabajo. Vale la pena señalar que, en comparación con la iteración previa, el servicio ha demostrado ser considerablemente más confiable y resistente, habiendo reducido la latencia promedio de 172000ms a 4000ms.
 
 <br>
 
@@ -55,7 +55,7 @@ Se realizaron 3 pruebas de carga:
 ![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/21a76158-438a-4c2b-b497-01129bd8e7a4)
 
 
-* En el más reciente escenario de prueba, se evidencia el rotundo éxito de nuestra estrategia al lograr una significativa reducción en el tiempo promedio de latencia en comparación con la iteración anterior. Hemos pasado de una media de 320 ms a tan solo 30.93 ms, marcando un logro notable. Aunque los tiempos de latencia difieren ligeramente de los observados en los dos primeros escenarios de esta iteración, se destaca una mejora exponencial en la confiabilidad y disponibilidad del servicio.
+* En el más reciente escenario de prueba, se evidencia el rotundo éxito de nuestra estrategia al lograr una significativa reducción en el tiempo promedio de latencia en comparación con la iteración anterior. Hemos pasado de una media de 320000ms a tan solo 30000 ms, marcando un logro notable. Aunque los tiempos de latencia difieren ligeramente de los observados en los dos primeros escenarios de esta iteración, se destaca una mejora exponencial en la confiabilidad y disponibilidad del servicio.
 
 <br>
 
