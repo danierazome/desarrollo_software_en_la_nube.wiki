@@ -1,51 +1,75 @@
 # Arquitectura
-![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/98b0f94f-4e43-43d4-8c5c-5e8be07f1c4b)
+![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/3db1f37f-af6c-4ea3-a150-3b8be17646bc)
+
 
 ## Conclusiónes de Arquitectura
-Durante la semana 6, se llevaron a cabo significativas mejoras en la arquitectura del sistema, centrándose en la estabilidad y la eficiencia operativa. A continuación, se presentan los aspectos destacados de estas mejoras:
-En las presentes imagenes se relacionan No de instancias del app Vs Carga del CPU.
-### Incremento en la Estabilidad del Servicio de Manage Conversion:
-La implementación de tácticas de escalado en la nube ha demostrado ser altamente efectiva, particularmente en el servicio de Manage Conversion. Se ha logrado una enorme mejora en la estabilidad del servicio al incrementar el número de instancias de 4 a 6. Esta medida ha resultado en un sistema más robusto, capaz de manejar cargas variables con mayor eficacia. A diferencia de iteraciones anteriores, esta ampliación en la capacidad ha eliminado cualquier incidencia de caídas en el sistema, evidenciando una gestión excepcional de cargas variables.
+Durante la semana 7 y 8, se llevaron a cabo significativas mejoras en la arquitectura del sistema, centrándose en la estabilidad, la eficiencia operativa y la escalabilidad de los servicios. A continuación, se presentan los aspectos destacados de estas mejoras:
+En las siguientes imagenes se presentan los datos de cada uno de los servicios administrados con CloudRun en el mismo lapso de tiempo al momento de realizar las pruebas de estrés.
+### Comportamiento API Gateway (USEast) Vs (USCentral):
+#### Container memory utilisation
+![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/f0bd89c1-a354-4dbd-bb7b-15ae515a6dd4)
+_**Imagen 1 Container memory utilisation US East**_<hr>
+![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/08889ad4-77cb-471c-b23a-dcf66129104b)
+_**Imagen 2 Container memory utilisation US Central**_<br>
+#### Container CPU utilisation
+![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/3b37c680-50a6-4d33-8f96-22ad2b86eb55)
+_**Imagen 3 Container CPU utilisation US East**_<hr>
+![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/46af92f1-677d-4ea8-8e22-f1a740a2401c)
+_**Imagen 4 Container CPU utilisation US Central**_<br>
+#### Container Instance count:
+![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/2cc90fe3-3bff-4850-94f7-5a686eb62ecd)
+_**Imagen 5 Container Instance Count US East**_<hr>
+![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/923b091e-e397-424a-bd03-289680efe468)
+_**Imagen 6 Container Instance Count US Central**_<hr>
+* La implementación de la táctica de arquitectura, junto con el balanceador de carga, ha demostrado ser efectiva en el servicio Gateway, a pesar de las disparidades en la carga de trabajo entre las regiones US East y US Central. A través de una evaluación detallada, se puede concluir que la estrategia diseñada está cumpliendo con éxito sus objetivos. La arquitectura basada en la implementación de reglas específicas para las instancias del contenedor en Cloud Run ha permitido una distribución eficiente de la carga de trabajo, incluso cuando hay una diferencia notable en la demanda entre las regiones mencionadas. Aunque el servicio desplegado en US Central está experimentando una carga de trabajo más intensa en comparación con su contraparte en US East, esto se atribuye a las reglas específicas y ajustes implementados en Cloud Run para cada instancia del contenedor y que se pudo mantener estable desplegando únicamente 2 instancias del servicio.
 
-![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/f38ce5b5-66b0-469d-ac0e-5f0593695761)
-![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/a65f7bf0-d522-4902-8f89-e86b17c04aa6)
-![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/09e7aac2-e6b3-4b44-9d22-9eb844b1f00f)
-![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/d55d6927-188b-49c6-b235-101bd857386d)
 
+### Comportamiento servicio Manage-Conversion (USEast vs USCentral)
+#### Container Memory Utilisation:
+![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/093ddf75-41db-48e7-bb26-2a7833f51197)
+_**Imagen 7 Container memory utilisation US East**_<hr>
+![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/97f686cd-9f28-4018-bdf4-107bd59c58ca)
+_**Imagen 8 Container memory utilisation US Central**_<br>
+#### Container CPU Utilisation:
+![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/d97c137b-9151-4ba8-a74e-b893adc2f0fc)
+_**Imagen 9 Container CPU utilisation US East**_<hr>
+![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/e83a14c5-3ae5-4ad2-9b65-9481327494c4)
+_**Imagen 10 Container CPU utilisation US Central**_<br>
+#### Container Instance count:
+![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/f599b70b-948b-4093-bc77-42efabe52239)
+_**Imagen 11 Container Instance Count US East**_<hr>
+![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/8d676cc6-6c82-4f51-8e3f-8d71696f2af4)
+_**Imagen 12 Container Instance Count US Central**_<hr>
+* El desempeño vital del balanceador de carga se evidencia al garantizar una distribución equitativa de la carga, lo que sostiene la estabilidad y eficiencia del servicio Manage-Conversion. La adaptabilidad dinámica facilitada por Cloud Run ha posibilitado que las reglas específicas implementadas respondan con eficacia a las fluctuaciones en la carga de trabajo, optimizando el rendimiento tanto en la región US East como en US Central. Este mecanismo ha demostrado ser esencial para mantener la coherencia operativa del servicio Manage-Conversion, incluso frente a disparidades notables en la demanda entre las regiones. La sinergia entre el balanceador de carga y las capacidades de Cloud Run se traduce en una gestión proactiva de la carga, asegurando una experiencia constante para los usuarios finales y reforzando la confiabilidad del servicio en entornos dinámicos de la nube. En síntesis, esta combinación estratégica ha consolidado la capacidad del sistema para adaptarse y mantener un rendimiento óptimo, cimentando así la eficacia global del servicio Manage-Conversion.
 
-_**Imagenes 1 y 2 rendimiento y escalabilidad servicio de api Gateway**_<br>
-_**Imagenes 3 y 4 rendimiento y escalabilidad servicio de api Man Conversion**_
+### Comportamiento servicio Convert-Video (USEast vs USCentral)
+#### Container Memory Utilisation:
+![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/f8d7cecb-6f82-4c91-82cc-12e5426ef362)
+_**Imagen 13 Container memory utilisation US East**_<hr>
+![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/0a70f3f3-d1af-411f-b700-4884028e1716)
+_**Imagen 14 Container memory utilisation US Central**_<br>
+#### Container CPU Utilisation:
+![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/455127b4-34a6-46e9-94da-00899e38888e)
+_**Imagen 15 Container CPU utilisation US East**_<hr>
+![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/5b3956c3-8aaf-4e7b-9711-b0587a56b120)
+_**Imagen 16 Container CPU utilisation US Central**_<br>
+#### Container Instance count
+![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/7c1bb212-feab-4278-af1f-76f65e6aab44)
+_**Imagen 17 Container Instance Count US East**_<hr>
+![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/11a258af-c730-4ec4-959c-b448cb657535)
+_**Imagen 18 Container Instance Count US Central**_<hr>
+* El servicio Convert-Video ha experimentado una notable mejora, respaldada por los resultados evidenciados en las pruebas de estrés. La reducción exponencial de los tiempos de latencia, claramente observada durante estas pruebas, señala un avance significativo en la eficiencia y capacidad de respuesta del servicio. Estos resultados indican que las optimizaciones implementadas, ya sea a nivel de infraestructura, gestión de carga o configuración específica de servicios, han contribuido positivamente a la calidad y rendimiento del servicio Convert-Video. Esta mejora no solo se traduce en tiempos de procesamiento más rápidos, sino también en una experiencia más fluida y consistente para los usuarios finales, fortaleciendo así la posición del servicio en términos de confiabilidad y eficacia.
 
-### Éxito en la Implementación del Pub/Sub Service:
-La introducción de un servicio Pub/Sub para gestionar la comunicación entre los servicios de Convert Video y Manage Conversion ha sido todo un éxito. Este enfoque ha permitido una comunicación más eficiente y desacoplada entre los servicios, contribuyendo a la mejora general en la escalabilidad y la coordinación entre componentes del sistema.
-![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/94e68a87-d0e9-4005-b255-5497a499acf8)
-![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/773ca02e-bb8f-44c3-b93c-52b72324c382)
-![image](https://github.com/danierazome/desarrollo_software_en_la_nube/assets/124454549/1e4ace57-51e8-4814-9d6d-cf3a107ab957)
+## Comentarios Finales y Conclusiones:
+El viaje desde el despliegue local hasta la implementación avanzada en dos zonas horarias de Estados Unidos utilizando Google Cloud Platform (GCP) ha sido una travesía de optimización, escalabilidad y mejora continua para nuestro aplicativo. Comenzamos con el despliegue local de servicios, lo cual proporcionó una base para el desarrollo y las pruebas iniciales. Sin embargo, para alcanzar niveles óptimos de rendimiento, escalamos nuestra arquitectura hacia la nube.
 
-_**Imagenes 5, 6 y 7 Pub/Sub Service para las notificaciones de descarga de video via email**_
+La adopción de GCP fue un punto de inflexión clave. Implementamos Cloud Run para contenedores, aprovechando la escalabilidad inherente y la capacidad de ajuste dinámico de recursos. La introducción de balanceadores de carga desempeñó un papel fundamental al distribuir la carga de manera equitativa entre las regiones de US East y US Central, asegurando alta disponibilidad y redundancia.
 
-#### Desacoplamiento Efectivo:
+Las pruebas de estrés fueron esenciales en este viaje de mejora continua. Nos proporcionaron información valiosa para ajustar parámetros clave y dimensionar adecuadamente nuestras instancias de servicio. La optimización de los tiempos de respuesta y la reducción exponencial de la latencia fueron logros notables, validando la efectividad de nuestras decisiones arquitectónicas y estrategias de implementación.
 
-* La implementación de un servicio Pub/Sub ha logrado un desacoplamiento efectivo entre los servicios, permitiendo que operen de manera independiente.
-Esto facilita la introducción de cambios o mejoras en uno de los servicios sin afectar directamente al otro, proporcionando flexibilidad y manteniendo un nivel de modularidad deseado en la arquitectura.
+La inclusión del servicio Pub/Sub de GCP fue una elección estratégica que agregó una capa adicional de robustez a nuestra arquitectura. Cloud Pub/Sub no solo facilitó la gestión eficiente y asíncrona de mensajes entre componentes, sino que también contribuyó significativamente a la escalabilidad y tolerancia a fallos. Esta capacidad de adaptarse dinámicamente a cambios en la carga de trabajo, junto con la eficiente distribución de mensajes, se tradujo en una mejora notable en la consistencia de los resultados, reforzando la confiabilidad del servicio.
 
-#### Escalabilidad y Eficiencia en la Comunicación:
-
-* El servicio Pub/Sub ha demostrado ser altamente escalable, gestionando eficientemente la comunicación entre los servicios incluso durante momentos de alta demanda.
-La capacidad de manejar picos de tráfico sin comprometer la velocidad de procesamiento ha mejorado significativamente, asegurando una experiencia de usuario más consistente.
-
-#### Manejo Efectivo de Eventos Asíncronos:
-
-* La naturaleza asincrónica del servicio Pub/Sub ha permitido un manejo más efectivo de eventos, especialmente en situaciones donde la respuesta inmediata no es crítica.
-Esto se traduce en una mayor eficiencia operativa, liberando recursos para tareas más críticas y mejorando la capacidad del sistema para manejar operaciones concurrentes.
-## Consideraciones:
-A pesar de los notables beneficios derivados de la implementación de tácticas de escalado en la nube, se ha identificado un desafío significativo relacionado con la inclusión del almacenamiento de videos en un bucket externo. Esta decisión, mientras ofrece ventajas en términos de escalabilidad y administración de recursos, ha introducido un elemento crítico que merece atención particular: la latencia en los procesos, específicamente en la obtención de URLs públicas para acceder a los videos almacenados.
-
-La adopción de este enfoque implica la necesidad de esperar la respuesta del bucket externo antes de obtener la URL pública necesaria para permitir a los usuarios autenticados acceder y descargar el video en el formato seleccionado. Esta operación, aunque fundamental, añade una capa adicional de complejidad al proceso y ha generado un aumento en los tiempos de latencia.
-
-Este incremento en la latencia puede tener ramificaciones importantes en la experiencia del usuario y en la percepción general del rendimiento de la aplicación. Es fundamental reconocer que, si bien la escalabilidad ha mejorado la capacidad general del sistema para manejar cargas de trabajo variables y distribuir eficientemente las tareas entre instancias adicionales, la operación de obtención de URLs públicas se ha convertido en un cuello de botella potencial.
-
-En resumen, la combinación estratégica de aumentar el número de instancias y la integración del servicio Pub/Sub de GCP ha colocado a nuestro sistema en una posición más robusta y adaptable. Estas mejoras no solo han elevado el rendimiento y la confiabilidad de nuestra aplicación, sino que también han establecido una base sólida para abordar desafíos futuros y adaptarse dinámicamente a las necesidades cambiantes del servicio.
+En resumen, hemos evolucionado desde un despliegue local hasta una arquitectura cloud avanzada, aprovechando las capacidades de GCP para optimizar la escalabilidad, disponibilidad y eficiencia del aplicativo. Las pruebas de estrés han sido un componente esencial para esta evolución, permitiéndonos afinar y perfeccionar nuestra arquitectura. Con Cloud Run, balanceadores de carga y servicios Pub/Sub, hemos construido una infraestructura sólida y adaptable, garantizando un rendimiento excepcional incluso en situaciones de alta demanda. Este viaje ha sido un testimonio de la importancia de la agilidad y la iteración continua en la implementación de servicios en la nube.
 
 ### Video Explicación:
 [Video Entrega 4](https://drive.google.com/file/d/1x73cxXbs3XlbofeR0BgPKU3bgzppn6BB/view?usp=sharing)
